@@ -1,17 +1,34 @@
 from flask import Flask, render_template, request, jsonify
+import nltk
 import pickle
 import os
 import random
+import tempfile
+
+# Configure NLTK to download and read data from /tmp (required for read-only serverless filesystems like Vercel)
+NLTK_DATA_DIR = '/tmp/nltk_data' if os.path.exists('/tmp') else os.path.join(tempfile.gettempdir(), 'nltk_data')
+os.makedirs(NLTK_DATA_DIR, exist_ok=True)
+if NLTK_DATA_DIR not in nltk.data.path:
+    nltk.data.path.insert(0, NLTK_DATA_DIR)
+
+for resource_path, package_name in [('corpora/stopwords', 'stopwords'), ('tokenizers/punkt', 'punkt')]:
+    try:
+        nltk.data.find(resource_path)
+    except LookupError:
+        nltk.download(package_name, download_dir=NLTK_DATA_DIR, quiet=True)
+
 from preprocess import preprocess_text
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
 
 # Load the trained model and vectorizer
 try:
-    with open('models/fake_news_model.pkl', 'rb') as model_file:
+    with open(os.path.join(BASE_DIR, 'models', 'fake_news_model.pkl'), 'rb') as model_file:
         model = pickle.load(model_file)
     
-    with open('models/tfidf_vectorizer.pkl', 'rb') as vectorizer_file:
+    with open(os.path.join(BASE_DIR, 'models', 'tfidf_vectorizer.pkl'), 'rb') as vectorizer_file:
         vectorizer = pickle.load(vectorizer_file)
     
     print("Model and vectorizer loaded successfully!")
