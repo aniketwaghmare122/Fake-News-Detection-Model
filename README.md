@@ -1,49 +1,60 @@
-# Fake News Detection Model
+<div align="center">
 
-A machine learning model using TF-IDF and Logistic Regression to classify fake news articles with 85% accuracy. The model is deployed as a Flask web app, reducing simulated fact-checking time by 60%.
+# 🕵️‍♂️ TruthLens — Fake News Detection Model
 
-## Project Structure
+**Separating signal from noise in milliseconds.**
 
-```
-├── models/                # Directory for saved models
-    └── fake_news_model.pkl
-    └── tfidf_vectorizer.pkl
-├── static/                # Static files for the web app
-│   ├── css/               # CSS files
-│   └── js/                # JavaScript files
-├── templates/
-    ├── index.html         # HTML templates for the web app 
-    └── result.html        # HTML templates for the web app result page
-├── app.py                 # Flask web application
-├── model_training.py      # Script for training the model
-├── preprocess.py          # Data preprocessing utilities
-├── requirements.txt       # Project dependencies
-└── README.md              # Project documentation
-```
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Web%20App-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-TF--IDF%20%7C%20LogReg-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![Accuracy](https://img.shields.io/badge/Accuracy-85%25-2EA44F?style=for-the-badge)
 
-## Setup and Installation
+*A lightweight machine learning web app powered by **TF-IDF** and **Logistic Regression** that classifies news articles as **Fake** or **Legitimate**—cutting simulated fact-checking time by **60%**.*
 
-1. Clone the repository
-2. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-3. Run the model training script(if .pkl file not in Model Folder):
-   ```
-   python model_training.py
-   ```
-4. Start the Flask web app:
-   ```
-   python app.py
-   ```
+</div>
 
-## Model Details
+---
 
-- **Feature Extraction**: TF-IDF (Term Frequency-Inverse Document Frequency)
-- **Classification Algorithm**: Logistic Regression
-- **Accuracy**: 85%
-- **Performance**: Reduces simulated fact-checking time by 60%
+## 🎯 Why This Exists
 
-## Web Application
+Misinformation spreads faster than manual fact-checking can keep up. **TruthLens** bridges that gap with a fast, interpretable NLP pipeline wrapped in a clean **Flask** interface—giving readers and analysts an instant first-pass credibility check.
 
-The Flask web application allows users to input news article text and receive a classification result indicating whether the article is likely to be fake news or legitimate news.
+---
+
+## ⚡ Key Highlights
+
+- **Instant Verdict:** Paste any news article into the web app and get a classification in seconds.
+- **Lightweight & Interpretable:** Combines **TF-IDF** feature extraction with **Logistic Regression**—no heavy GPU required.
+- **End-to-End Workflow:** Includes modular scripts for text preprocessing, model training, artifact serialization, and web serving.
+- **60% Faster Triage:** Designed to streamline simulated fact-checking workflows without sacrificing clarity.
+
+---
+
+## 🧠 Under the Hood
+
+| Stage | Technology / Metric | Role |
+| :--- | :--- | :--- |
+| **1. Preprocessing** | `preprocess.py` | Cleans, tokenizes, and normalizes raw article text |
+| **2. Feature Extraction** | **TF-IDF Vectorizer** | Converts text into weighted term-frequency vectors |
+| **3. Classification** | **Logistic Regression** | Predicts **Fake** vs. **Legitimate** news |
+| **4. Performance** | **85% Accuracy** | Evaluated on test data; **60%** faster simulated fact-checking |
+
+---
+
+## 📁 Project Structure
+
+```text
+├── models/                     # Saved ML model & vectorizer artifacts
+│   ├── fake_news_model.pkl
+│   └── tfidf_vectorizer.pkl
+├── static/                     # Frontend assets
+│   ├── css/                    # Stylesheets
+│   └── js/                     # Client-side scripts
+├── templates/                  # Flask HTML templates
+│   ├── index.html              # Home / article input page
+│   └── result.html             # Prediction result page
+├── app.py                      # Flask web application entry point
+├── model_training.py           # Model training & .pkl serialization script
+├── preprocess.py               # Text cleaning & preprocessing utilities
+├── requirements.txt            # Project dependencies
+└── README.md                   # Project documentation
